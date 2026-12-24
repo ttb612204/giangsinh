@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Merry Christmas 24/12 — Sổ Thiệp Noel Dâu Kem Cho Nguyễn Bích Thảo 🍓🎄</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="alternate icon" href="favicon.ico">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Nunito:wght@500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-flavor="strawberry" class="is-intro">
+
+  <!-- Nhạc nền Last Christmas Remix -->
+  <audio id="bg-audio" src="assets/audio/last-christmas-remix.m4a" preload="auto" loop playsinline></audio>
+
+  <!-- Viền kẹo bạc hà đỏ-trắng siêu cute trên cùng -->
+  <div class="candy-top-ribbon" aria-hidden="true"></div>
+
+  <!-- Canvas nền: Mưa Kẹo Ngọt, Bông Tuyết Kem, Pháo Hoa Kẹo Bông & 2 Bé Mèo Mochi Noel -->
+  <canvas id="pastel-canvas" aria-hidden="true"></canvas>
+
+  <!-- MÀN MỞ ĐẦU HOÀN TOÀN MỚI: HỘP BÁNH KEM NOEL & BÉ MÈO MOCHI CHÀO ĐÓN -->
+  <section id="intro-gate" class="intro-gate is-open" aria-label="Mở hộp bánh Giáng Sinh gửi Nguyễn Bích Thảo">
+    <div class="intro-box-wrap">
+      <div class="intro-pill-tag">🍓 CHRISTMAS SWEETS • 24/12 🎄</div>
+      <h1 class="intro-heading">Merry Christmas!</h1>
+      <p class="intro-to">Có một hộp quà Noel siêu ngọt gửi <strong>Nguyễn Bích Thảo</strong></p>
+
+      <div class="cake-gift-stage" id="cake-gift-stage">
+        <div class="intro-halo" aria-hidden="true"></div>
+        <div class="cat-speech-bubble">Meow~ Tụi mình mang hộp bánh Noel siêu ngọt tới cho Thảo nè! 🎀</div>
+
+        <!-- Bộ đôi Mèo Mochi + Thỏ Dâu Tây siêu cute thò đầu ôm hộp bánh -->
+        <svg class="mochi-cat-svg" viewBox="0 0 260 124" aria-hidden="true">
+          <!-- Bé Mèo Mochi (bên trái) -->
+          <g transform="translate(8, 6)">
+            <polygon points="48,54 36,18 72,38" fill="#fffaf5" stroke="#f0b6c6" stroke-width="3" stroke-linejoin="round"/>
+            <polygon points="50,48 44,27 65,39" fill="#ffb8cc"/>
+            <polygon points="122,54 134,18 98,38" fill="#fffaf5" stroke="#f0b6c6" stroke-width="3" stroke-linejoin="round"/>
+            <polygon points="120,48 126,27 105,39" fill="#ffb8cc"/>
+            <ellipse cx="85" cy="74" rx="46" ry="36" fill="#fffaf5" stroke="#f0b6c6" stroke-width="3"/>
+            <path d="M88 40 Q112 6 140 36 Z" fill="#f05a74"/>
+            <rect x="84" y="34" width="52" height="10" rx="5" fill="#ffffff"/>
+            <circle cx="140" cy="35" r="7.5" fill="#ffffff"/>
+            <circle cx="67" cy="70" r="6" fill="#3a2530"/><circle cx="103" cy="70" r="6" fill="#3a2530"/>
+            <circle cx="65" cy="67.5" r="2.2" fill="#ffffff"/><circle cx="101" cy="67.5" r="2.2" fill="#ffffff"/>
+            <ellipse cx="54" cy="78" rx="8" ry="4.5" fill="rgba(255, 138, 174, 0.58)"/>
+            <ellipse cx="116" cy="78" rx="8" ry="4.5" fill="rgba(255, 138, 174, 0.58)"/>
+            <polygon points="81,74 89,74 85,78" fill="#ff7a9c"/>
+            <path d="M76 81 Q80.5 86 85 81 Q89.5 86 94 81" fill="none" stroke="#5a3644" stroke-width="2.4" stroke-linecap="round"/>
+            <ellipse cx="55" cy="106" rx="12" ry="8" fill="#fffaf5" stroke="#f0b6c6" stroke-width="2.5"/>
+          </g>
+          <!-- Bé Thỏ Dâu Tây (bên phải) -->
+          <g transform="translate(132, 10)">
+            <ellipse cx="44" cy="24" rx="11" ry="24" transform="rotate(-14 44 24)" fill="#ffe5ee" stroke="#f0a8be" stroke-width="2.8"/>
+            <ellipse cx="44" cy="24" rx="5.5" ry="15" transform="rotate(-14 44 24)" fill="#ffadc5"/>
+            <ellipse cx="82" cy="24" rx="11" ry="24" transform="rotate(14 82 24)" fill="#ffe5ee" stroke="#f0a8be" stroke-width="2.8"/>
+            <ellipse cx="82" cy="24" rx="5.5" ry="15" transform="rotate(14 82 24)" fill="#ffadc5"/>
+            <circle cx="63" cy="68" r="36" fill="#ffe8f0" stroke="#f0a8be" stroke-width="2.8"/>
+            <circle cx="50" cy="65" r="5.2" fill="#3a2530"/><circle cx="76" cy="65" r="5.2" fill="#3a2530"/>
+            <circle cx="48.5" cy="63" r="1.9" fill="#ffffff"/><circle cx="74.5" cy="63" r="1.9" fill="#ffffff"/>
+            <ellipse cx="39" cy="72" rx="7" ry="4" fill="rgba(255, 126, 165, 0.62)"/>
+            <ellipse cx="87" cy="72" rx="7" ry="4" fill="rgba(255, 126, 165, 0.62)"/>
+            <circle cx="63" cy="70" r="3.2" fill="#ff7498"/>
+            <path d="M56 76 Q63 82 70 76" fill="none" stroke="#5a3644" stroke-width="2.2" stroke-linecap="round"/>
+            <ellipse cx="84" cy="100" rx="11" ry="7.5" fill="#ffe8f0" stroke="#f0a8be" stroke-width="2.5"/>
+          </g>
+        </svg>
+
+        <!-- Hộp bánh kem Noel kẻ sọc thắt nơ hồng -->
+        <button type="button" id="btn-open-box" class="pastel-gift-box" aria-label="Mở hộp bánh Giáng Sinh và bật nhạc">
+          <div class="box-lid">
+            <div class="box-bow" aria-hidden="true">🎀</div>
+            <div class="box-lid-frosting"></div>
+          </div>
+          <div class="box-body">
+            <div class="box-ribbon-v"></div>
+            <span class="box-tag">Mở Quà Noel ✨</span>
+          </div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SÂN KHẤU CHÍNH: CUỐN SỔ THIỆP POP-UP GIÁNG SINH DÂU KEM -->
+  <div class="app-shell">
+    <!-- Header siêu cute: Chọn 3 Vị Bánh + Nút Nhạc Đĩa Kẹo Bạc Hà -->
+    <header class="cute-header">
+      <div class="header-brand">
+        <span class="brand-chip">🍓 24/12</span>
+        <span class="brand-text">Noel Của Nguyễn Bích Thảo</span>
+      </div>
+
+      <div class="header-controls">
+        <div class="flavor-pills" role="group" aria-label="Chọn hương vị bảng màu">
+          <button type="button" class="flavor-btn is-active" data-flavor-pick="strawberry" title="Dâu Kem" aria-label="Màu Dâu Kem">🍓</button>
+          <button type="button" class="flavor-btn" data-flavor-pick="matcha" title="Matcha Noel" aria-label="Màu Matcha Noel">🍵</button>
+          <button type="button" class="flavor-btn" data-flavor-pick="peach" title="Đào Mật Ong" aria-label="Màu Đào Mật Ong">🍑</button>
+        </div>
+
+        <button type="button" id="btn-call-santa" class="peppermint-music-btn" title="Gọi tuần lộc thả quà" aria-label="Gọi tuần lộc thả quà">
+          <span aria-hidden="true">🦌</span>
+          <span class="music-lbl">Thả quà</span>
+        </button>
+
+        <button type="button" id="btn-music" class="peppermint-music-btn" aria-label="Bật hoặc tạm dừng nhạc">
+          <span class="peppermint-disc" aria-hidden="true">🍬</span>
+          <span class="music-lbl">Nhạc</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 4 Tab Sticker Tròn Siêu Cute -->
+    <nav class="sticker-tabs" role="tablist" aria-label="Các trang sổ thiệp Noel">
+      <button type="button" class="stab is-active" data-tab="cover" role="tab" aria-selected="true">🍰 Bìa Noel</button>
+      <button type="button" class="stab" data-tab="album" role="tab" aria-selected="false">📸 5 Ảnh Xinh</button>
+      <button type="button" class="stab" data-tab="letter" role="tab" aria-selected="false">💌 Thư & Cào</button>
+      <button type="button" class="stab" data-tab="wishes" role="tab" aria-selected="false">🌟 Điều Ước</button>
+    </nav>
+
+    <!-- Thân Cuốn Sổ Thiệp Pop-Up -->
+    <main class="scrapbook-card" id="scrapbook-card">
+      <!-- Băng dính washi tape trang trí 2 góc -->
+      <div class="washi-tape left" aria-hidden="true"></div>
+      <div class="washi-tape right" aria-hidden="true"></div>
+
+      <!-- TAB 1: BÌA THIỆP POP-UP BÁNH KEM NOEL & HỘP NHẠC -->
+      <section class="tab-pane is-active" id="pane-cover" role="tabpanel">
+        <div class="cover-grid">
+          <div class="cover-art">
+            <!-- Cây Thông Bánh Kem Dâu Tây SVG Lung Linh -->
+            <div class="cake-tree-stage" id="cake-tree-stage">
+              <svg class="cake-tree-svg" viewBox="0 0 240 250" aria-label="Cây thông bánh kem dâu tây Giáng Sinh">
+                <!-- Cute Pastel Plate -->
+                <ellipse cx="120" cy="226" rx="92" ry="16" fill="#ffe0ea" stroke="#f29cb5" stroke-width="3"/>
+                <ellipse cx="120" cy="222" rx="74" ry="10" fill="#fff8fa"/>
+                <!-- Cookie Tree Tier 3 (Bottom) -->
+                <path d="M52 204 Q120 222 188 204 L166 156 Q120 172 74 156 Z" fill="#77c79b" stroke="#53a67b" stroke-width="2.5"/>
+                <!-- Cream Frosting Wave 3 -->
+                <path d="M52 204 Q70 214 86 204 Q103 215 120 205 Q137 215 154 204 Q170 214 188 204" fill="none" stroke="#fffdf9" stroke-width="7" stroke-linecap="round"/>
+                <!-- Cookie Tree Tier 2 (Middle) -->
+                <path d="M68 158 Q120 174 172 158 L150 112 Q120 126 90 112 Z" fill="#88d4aa" stroke="#53a67b" stroke-width="2.5"/>
+                <path d="M68 158 Q86 168 102 158 Q120 169 138 158 Q154 168 172 158" fill="none" stroke="#fffdf9" stroke-width="6.5" stroke-linecap="round"/>
+                <!-- Cookie Tree Tier 1 (Top) -->
+                <path d="M84 114 Q120 128 156 114 L120 50 Z" fill="#9be0b9" stroke="#53a67b" stroke-width="2.5"/>
+                <path d="M84 114 Q102 123 120 115 Q138 123 156 114" fill="none" stroke="#fffdf9" stroke-width="6" stroke-linecap="round"/>
+                <!-- Strawberries & Macaron Ornaments -->
+                <circle cx="96" cy="186" r="8" fill="#ff6b8b"/><circle cx="146" cy="184" r="8" fill="#ffd166"/>
+                <circle cx="120" cy="142" r="8.5" fill="#ff6b8b"/><circle cx="88" cy="140" r="7" fill="#a8d8ff"/>
+                <circle cx="152" cy="140" r="7" fill="#ffd166"/><circle cx="110" cy="96" r="7" fill="#ff8fab"/>
+                <circle cx="132" cy="94" r="6.5" fill="#ffe08a"/>
+                <!-- Golden Cookie Star on Top -->
+                <path class="cookie-star" d="M120 16 L128 36 L149 38 L133 51 L138 71 L120 60 L102 71 L107 51 L91 38 L112 36 Z" fill="#ffd166" stroke="#fff7df" stroke-width="2.5"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="cover-info">
+            <span class="cover-badge">🎄 Merry Christmas • 24/12</span>
+            <h2 class="cover-title">Gửi Nguyễn Bích Thảo</h2>
+            <p class="cover-desc">Chúc cô gái xinh xắn một mùa Giáng Sinh ngọt ngào như bánh dâu kem, ấm áp như tách cacao nóng và lúc nào cũng cười thật tươi nha! 🍓✨</p>
+
+            <!-- Dòng lyric đồng bộ Last Christmas Remix -->
+            <div class="lyric-strip" id="lyric-strip">♪ Last Christmas, I gave you my heart... ♪</div>
+
+            <div class="cover-actions">
+              <button type="button" id="btn-candy-shower" class="cute-btn primary">🎉 Tung Pháo Kẹo Ngọt</button>
+              <button type="button" id="btn-go-album" class="cute-btn soft">📸 Xem 5 Ảnh Xinh</button>
+              <button type="button" id="btn-export-card" class="cute-btn soft">🖼️ Lưu Thiệp PNG</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: 5 ẢNH POLAROID HIỂN THỊ FULL 100% KHÔNG CẮT -->
+      <section class="tab-pane" id="pane-album" role="tabpanel">
+        <div class="pane-head">
+          <span class="pane-kicker">📸 BỘ SƯU TẬP POLAROID NOEL</span>
+          <h2 class="pane-title">Những Khoảnh Khắc Rạng Rỡ Của Thảo</h2>
+          <p class="pane-sub">Chạm vào bất kỳ tấm ảnh nào để phóng to toàn màn hình & đọc lời chúc riêng nha~</p>
+        </div>
+        <div class="polaroid-grid" id="polaroid-grid"></div>
+      </section>
+
+      <!-- TAB 3: LÁ THƯ GIÁNG SINH & THẺ CÀO KEM DÂU BÍ MẬT -->
+      <section class="tab-pane" id="pane-letter" role="tabpanel">
+        <div class="letter-paper">
+          <div class="postmark" aria-hidden="true">NORTH POLE<br>24 • 12</div>
+          <span class="pane-kicker">💌 THƯ GIÁNG SINH</span>
+          <h2 class="letter-title">Nguyễn Bích Thảo thân mến!</h2>
+
+          <div class="letter-lines">
+            <p>Một mùa Giáng Sinh 24/12 thật xinh nữa lại về rồi! Giữa không khí se lạnh của những ngày cuối năm, chúc Thảo luôn thật ấm áp, mạnh khỏe, bình an và có một buổi tối thật ngọt ngào bên những người thương yêu.</p>
+            <p>Cảm ơn cậu vì luôn mang đến những nụ cười trong trẻo, sự chăm chỉ và nguồn năng lượng tích cực dễ thương đến thế. Mong rằng mọi mệt mỏi của năm cũ sẽ tan biến hết, để năm mới sắp tới mang đến cho Thảo thật nhiều niềm vui, may mắn và mọi dự định đều thành công rực rỡ.</p>
+            <p class="letter-emph">Merry Christmas! Chúc Thảo lúc nào cũng rạng rỡ, tự tin và hạnh phúc nhé! 🍓🎄✨</p>
+          </div>
+          <div class="letter-sign">— Gửi Thảo nhân đêm Noel 24/12 —</div>
+
+          <!-- Thẻ Cào Lớp Kem Dâu Bí Mật -->
+          <div class="scratch-cream-card">
+            <div class="scratch-head">
+              <span>🍓 Thẻ cào lớp kem dâu bí mật</span>
+              <span id="scratch-pct">0%</span>
+            </div>
+            <div class="scratch-box">
+              <div class="scratch-secret">
+                <strong>Điều ước giấu kín dành cho Thảo 🎀</strong>
+                <p>Chúc cho tất cả những mong ước thầm lặng nhất trong lòng Thảo đều sớm hóa thành hiện thực trong năm mới nha! ✨</p>
+              </div>
+              <canvas id="scratch-canvas" width="460" height="126" aria-label="Cào lớp kem dâu"></canvas>
+              <span id="scratch-guide" class="scratch-guide">Thảo cào nhẹ lớp kem hồng này xem nhé~</span>
+            </div>
+            <div class="scratch-tools">
+              <button type="button" id="btn-scratch-open" class="text-btn">Mở nhanh</button>
+              <button type="button" id="btn-scratch-reset" class="text-btn" hidden>Cào lại</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: BẢNG STICKER ĐIỀU ƯỚC NOEL -->
+      <section class="tab-pane" id="pane-wishes" role="tabpanel">
+        <div class="pane-head">
+          <span class="pane-kicker">🌟 BẢNG GHIM ĐIỀU ƯỚC NOEL</span>
+          <h2 class="pane-title">Ghim Điều Ước Của Thảo Lên Đây Nha!</h2>
+        </div>
+
+        <form id="wish-form" class="wish-bar">
+          <input type="text" id="wish-input" maxlength="90" placeholder="Viết điều ước Noel thật dễ thương của Thảo..." autocomplete="off" required>
+          <button type="submit" class="cute-btn primary">Dán Sticker ✨</button>
+        </form>
+
+        <div class="sticker-board" id="sticker-board"></div>
+
+        <div class="board-footer">
+          <button type="button" id="btn-clear-notes" class="text-btn">Xóa các sticker điều ước</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL XEM FULL 100% ẢNH GỐC & LỜI CHÚC RIÊNG -->
+  <div id="photo-viewer" class="viewer-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Xem toàn bộ ảnh kỷ niệm">
+    <div class="viewer-card">
+      <button type="button" id="btn-viewer-close" class="viewer-close" aria-label="Đóng">&times;</button>
+      <div class="viewer-meta">
+        <span id="viewer-tag">Kỷ niệm 01</span>
+        <span id="viewer-count" class="viewer-pill">1 / 5</span>
+      </div>
+      <div class="viewer-stage" id="viewer-swipe">
+        <button type="button" id="btn-viewer-prev" class="viewer-nav" aria-label="Ảnh trước">‹</button>
+        <div class="viewer-img-box">
+          <img id="viewer-img" src="" alt="Toàn bộ ảnh gốc Nguyễn Bích Thảo">
+        </div>
+        <button type="button" id="btn-viewer-next" class="viewer-nav" aria-label="Ảnh tiếp theo">›</button>
+      </div>
+      <h3 id="viewer-title" class="viewer-title"></h3>
+      <p id="viewer-wish" class="viewer-wish"></p>
+    </div>
+  </div>
+
+  <!-- MODAL THIỆP QUÀ BẤT NGỜ TỪ ĐÀN TUẦN LỘC -->
+  <div id="surprise-modal" class="viewer-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Quà bất ngờ từ đàn tuần lộc">
+    <div class="viewer-card" style="max-width:420px;">
+      <button type="button" id="btn-surprise-close" class="viewer-close" aria-label="Đóng">&times;</button>
+      <div style="font-size:2.8rem;margin-bottom:6px;animation:gentleBounce 1.5s ease-in-out infinite;">🎁</div>
+      <div class="viewer-meta"><span>🦌 QUÀ TỪ ĐÀN TUẦN LỘC • 24/12</span></div>
+      <h3 class="viewer-title">Quà Bất Ngờ Cho Thảo!</h3>
+      <p id="surprise-wish-text" class="viewer-wish" style="margin:12px auto 20px;padding:14px;border-radius:16px;background:var(--accent-pale);border:1.5px dashed var(--border);"></p>
+      <button type="button" id="btn-surprise-ok" class="cute-btn primary">Nhận quà Noel ♥</button>
+    </div>
+  </div>
+
+  <div id="cute-toast" class="cute-toast" role="status" aria-live="polite"></div>
+
+  <!-- 5 ảnh gốc mã hóa sẵn -->
+  <script src="js/vault.js"></script>
+  <script src="js/pastel-effects.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

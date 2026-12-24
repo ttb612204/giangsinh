@@ -1,0 +1,11 @@
+index.html.original
+*.jfif
+*.jpg
+*.png
+*.webp
+.DS_Store
+Thumbs.db
+assets/images/
+abcd.md
+
+
