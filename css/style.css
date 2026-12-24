@@ -448,12 +448,13 @@ body.is-intro .app-shell {
 
 .tab-pane {
   display: none;
-  animation: paneIn 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: top center;
+  animation: pageFlipIn 0.52s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .tab-pane.is-active { display: block; }
-@keyframes paneIn {
-  from { opacity: 0; transform: translateY(12px) scale(0.985); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+@keyframes pageFlipIn {
+  0% { opacity: 0; transform: perspective(900px) rotateX(-8deg) translateY(18px) scale(0.97); }
+  100% { opacity: 1; transform: perspective(900px) rotateX(0deg) translateY(0) scale(1); }
 }
 
 /* TAB 1: COVER CAKE TREE */
@@ -465,6 +466,7 @@ body.is-intro .app-shell {
 }
 
 .cake-tree-stage {
+  position: relative;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -472,6 +474,25 @@ body.is-intro .app-shell {
   border-radius: 26px;
   background: radial-gradient(circle at 50% 45%, #ffffff, var(--accent-pale));
   border: 2px dashed var(--border);
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.cake-tree-stage:hover {
+  box-shadow: 0 12px 30px rgba(239, 91, 122, 0.18);
+}
+
+.cake-tree-stage.is-boing .cake-tree-svg {
+  animation: jellyBoing 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes jellyBoing {
+  0% { transform: scale(1, 1); }
+  25% { transform: scale(1.12, 0.88) translateY(6px); }
+  50% { transform: scale(0.92, 1.1) translateY(-10px); }
+  75% { transform: scale(1.04, 0.96); }
+  100% { transform: scale(1, 1); }
 }
 
 .cake-tree-svg {
@@ -1030,6 +1051,107 @@ body.is-intro .app-shell {
 .cute-toast.is-show {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
+}
+
+/* Shimmer Gloss & 3D Spring Transitions for Polaroids & Photo Viewer */
+.polaroid-card {
+  overflow: hidden;
+}
+
+.polaroid-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, 0.65) 50%, transparent 70%);
+  transform: translateX(-140%);
+  transition: transform 0.7s ease;
+  pointer-events: none;
+}
+
+.polaroid-card:hover::after {
+  transform: translateX(140%);
+}
+
+.viewer-img-box {
+  overflow: hidden;
+  perspective: 900px;
+}
+
+.viewer-img-box img.anim-next {
+  animation: photoSlideNext 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.viewer-img-box img.anim-prev {
+  animation: photoSlidePrev 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes photoSlideNext {
+  0% { opacity: 0; transform: translateX(48px) rotateY(-14deg) scale(0.9); }
+  100% { opacity: 1; transform: translateX(0) rotateY(0deg) scale(1); }
+}
+
+@keyframes photoSlidePrev {
+  0% { opacity: 0; transform: translateX(-48px) rotateY(14deg) scale(0.9); }
+  100% { opacity: 1; transform: translateX(0) rotateY(0deg) scale(1); }
+}
+
+.viewer-controls {
+  margin-top: 14px;
+  display: flex;
+  justify-content: center;
+}
+
+.slideshow-bar {
+  width: 100%;
+  max-width: 280px;
+  height: 6px;
+  margin: 10px auto 0;
+  border-radius: 999px;
+  background: var(--accent-pale);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.slideshow-bar.is-running { opacity: 1; }
+
+.slideshow-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ff7a9c, #ffd166, #68c796);
+}
+
+.slideshow-bar.is-running .slideshow-fill {
+  animation: slideProgress 3.4s linear infinite;
+}
+
+@keyframes slideProgress {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+/* Shimmering Primary Cute Button */
+.cute-btn.primary {
+  position: relative;
+  overflow: hidden;
+}
+
+.cute-btn.primary::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -80%;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  animation: btnShimmer 3.2s ease-in-out infinite;
+}
+
+@keyframes btnShimmer {
+  0%, 60% { left: -80%; }
+  100% { left: 135%; }
 }
 
 /* MOBILE */

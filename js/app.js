@@ -202,7 +202,18 @@
     document.getElementById('btn-go-album')?.addEventListener('click', () => switchTab('album'));
     document.getElementById('btn-candy-shower')?.addEventListener('click', () => {
       fx.triggerCandyShower();
-      showToast('Mưa kẹo ngọt Noel cho Nguyễn Bích Thảo nè~ 🍬🍓');
+      showToast('Pháo hoa kẹo ngọt Noel cho Nguyễn Bích Thảo nè~ 🎆🍬');
+    });
+
+    // Interactive Cookie Christmas Tree boing + firework on tap!
+    const cakeTreeStage = document.getElementById('cake-tree-stage');
+    cakeTreeStage?.addEventListener('click', (e) => {
+      cakeTreeStage.classList.remove('is-boing');
+      void cakeTreeStage.offsetWidth;
+      cakeTreeStage.classList.add('is-boing');
+      fx.playMusicBoxChime();
+      fx.spawnPastelFirework(e.clientX, e.clientY);
+      showToast('🎄 Cây thông bánh kem chúc Thảo Noel siêu ngọt ngào~');
     });
 
     // 5. Render 5 Full Uncropped Polaroid Photos from js/vault.js
@@ -233,31 +244,60 @@
     const viewerCount = document.getElementById('viewer-count');
     const viewerTitle = document.getElementById('viewer-title');
     const viewerWish = document.getElementById('viewer-wish');
+    const btnSlideshow = document.getElementById('btn-slideshow');
+    const slideshowBar = document.getElementById('slideshow-bar');
     let curIdx = 0;
+    let slideTimer = null;
 
-    function showPhoto(i) {
+    function stopSlideshow() {
+      clearInterval(slideTimer);
+      slideTimer = null;
+      slideshowBar?.classList.remove('is-running');
+      if (btnSlideshow) btnSlideshow.textContent = '▶ Tự động chiếu ảnh';
+    }
+
+    function toggleSlideshow() {
+      if (slideTimer) {
+        stopSlideshow();
+        return;
+      }
+      slideshowBar?.classList.add('is-running');
+      if (btnSlideshow) btnSlideshow.textContent = '⏸ Dừng chiếu ảnh';
+      slideTimer = setInterval(() => showPhoto(curIdx + 1, 'next'), 3400);
+    }
+    btnSlideshow?.addEventListener('click', toggleSlideshow);
+
+    function showPhoto(i, dir = 'next') {
       curIdx = (i + PHOTOS.length) % PHOTOS.length;
       const p = PHOTOS[curIdx];
       const url = typeof window.getThaoPhotoUrl === 'function' ? window.getThaoPhotoUrl(curIdx + 1) : '';
-      if (viewerImg && url) viewerImg.src = url;
+      if (viewerImg && url) {
+        viewerImg.classList.remove('anim-next', 'anim-prev');
+        void viewerImg.offsetWidth;
+        viewerImg.src = url;
+        viewerImg.classList.add(dir === 'prev' ? 'anim-prev' : 'anim-next');
+      }
       if (viewerTag) viewerTag.textContent = p.tag;
       if (viewerCount) viewerCount.textContent = `${curIdx + 1} / ${PHOTOS.length}`;
       if (viewerTitle) viewerTitle.textContent = p.title;
       if (viewerWish) viewerWish.textContent = p.wish;
+      fx.spawnCandyBurst(window.innerWidth / 2, window.innerHeight * 0.42, 16);
     }
     function openViewer(i) {
-      showPhoto(i);
+      stopSlideshow();
+      showPhoto(i, 'next');
       viewerModal?.classList.add('is-open');
       viewerModal?.setAttribute('aria-hidden', 'false');
       fx.playMusicBoxChime();
     }
     function closeViewer() {
+      stopSlideshow();
       viewerModal?.classList.remove('is-open');
       viewerModal?.setAttribute('aria-hidden', 'true');
     }
     document.getElementById('btn-viewer-close')?.addEventListener('click', closeViewer);
-    document.getElementById('btn-viewer-prev')?.addEventListener('click', () => showPhoto(curIdx - 1));
-    document.getElementById('btn-viewer-next')?.addEventListener('click', () => showPhoto(curIdx + 1));
+    document.getElementById('btn-viewer-prev')?.addEventListener('click', () => { stopSlideshow(); showPhoto(curIdx - 1, 'prev'); });
+    document.getElementById('btn-viewer-next')?.addEventListener('click', () => { stopSlideshow(); showPhoto(curIdx + 1, 'next'); });
     viewerModal?.addEventListener('click', (e) => { if (e.target === viewerModal) closeViewer(); });
 
     const sw = document.getElementById('viewer-swipe');
@@ -265,7 +305,7 @@
     sw?.addEventListener('touchstart', (e) => { swX = e.touches[0].clientX; }, { passive: true });
     sw?.addEventListener('touchend', (e) => {
       const dx = e.changedTouches[0].clientX - swX;
-      if (Math.abs(dx) > 40) showPhoto(curIdx + (dx < 0 ? 1 : -1));
+      if (Math.abs(dx) > 40) { stopSlideshow(); showPhoto(curIdx + (dx < 0 ? 1 : -1), dx < 0 ? 'next' : 'prev'); }
     }, { passive: true });
 
     // 6. Strawberry Cream Scratch Card (Tab 3)

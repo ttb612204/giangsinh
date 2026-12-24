@@ -32,6 +32,7 @@
       this.snowMid = [];
       this.snowNear = [];
       this.bursts = [];
+      this.fireworks = [];
       this.trail = [];
       this.heartsSmoke = [];
 
@@ -159,10 +160,29 @@
       }
     }
 
+    spawnPastelFirework(x, y) {
+      const cols = ['#ff6b8b', '#ffd166', '#53b888', '#ff9cb3', '#9ad0ff', '#ffa98d'];
+      const base = cols[Math.floor(Math.random() * cols.length)];
+      for (let i = 0; i < 34; i++) {
+        const a = (Math.PI * 2 * i) / 34 + (Math.random() - 0.5) * 0.14;
+        const sp = 85 + Math.random() * 145;
+        this.fireworks.push({
+          x, y, px: x, py: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+          r: 2.2 + Math.random() * 1.8, alpha: 1, decay: 0.8 + Math.random() * 0.4,
+          color: i % 3 === 0 ? '#ffffff' : base
+        });
+      }
+      this.spawnCandyBurst(x, y, 16);
+    }
+
     triggerCandyShower() {
       this.playMusicBoxChime();
       for (let k = 0; k < 4; k++) {
-        setTimeout(() => this.spawnCandyBurst(this.width * (0.2 + k * 0.2), this.height * 0.3, 26), k * 140);
+        setTimeout(() => {
+          const fx = this.width * (0.18 + k * 0.21);
+          const fy = this.height * (0.22 + (k % 2) * 0.1);
+          this.spawnPastelFirework(fx, fy);
+        }, k * 180);
       }
     }
 
@@ -729,7 +749,18 @@
           }
         }
 
-        // 6. Trail & Candy Bursts
+        // 6. Pastel Starlight Fireworks, Trail & Candy Bursts
+        this.fireworks = this.fireworks.filter((s) => {
+          s.px = s.x; s.py = s.y; s.vx *= 0.95; s.vy = s.vy * 0.95 + 58 * dt;
+          s.x += s.vx * dt; s.y += s.vy * dt; s.alpha -= s.decay * dt;
+          if (s.alpha <= 0) return false;
+          ctx.save(); ctx.globalAlpha = Math.max(0, s.alpha); ctx.strokeStyle = s.color;
+          ctx.lineWidth = s.r; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(s.px, s.py); ctx.lineTo(s.x, s.y); ctx.stroke();
+          ctx.restore();
+          return true;
+        });
+
         this.trail = this.trail.filter((t) => {
           t.alpha -= dt * 1.8; t.y -= 14 * dt;
           if (t.alpha <= 0) return false;
